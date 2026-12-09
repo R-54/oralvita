@@ -88,6 +88,44 @@ export function ImplantIcon(props: IconProps) {
   );
 }
 
+export function AppleIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 7.5c-1.5-1-3.6-1.3-5.1-.3-2.2 1.4-2.5 4.4-1.7 7.2 1 3.5 3.3 6.6 5.2 6.6.7 0 1-.4 1.6-.4s.9.4 1.6.4c1.9 0 4.2-3.1 5.2-6.6.8-2.8.5-5.8-1.7-7.2-1.5-1-3.6-.7-5.1.3Z" />
+      <path d="M12 7.5c0-2 .8-3.6 2.5-4.5M12 6c-1.2-1.8-3-2.4-4.5-2 .4 1.7 2 2.8 4.5 2Z" />
+    </Svg>
+  );
+}
+
+export function ScaleIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" />
+      <path d="M8 10a4 4 0 0 1 8 0M12 10l1.8-2.2" />
+    </Svg>
+  );
+}
+
+export function HeartPulseIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 20s-7-4.4-8.5-9.1C2.6 7.8 4.6 5 7.5 5c1.9 0 3.4 1.1 4.5 2.6C13.1 6.1 14.6 5 16.5 5c2.9 0 4.9 2.8 4 5.9C19 15.6 12 20 12 20Z" />
+      <path d="M7 12h2.5l1.5-2.5 2 4 1.5-1.5H17" />
+    </Svg>
+  );
+}
+
+export function FamilyIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="10" r="2.3" />
+      <path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1" />
+    </Svg>
+  );
+}
+
 export function CheckIcon(props: IconProps) {
   return (
     <Svg {...props}>

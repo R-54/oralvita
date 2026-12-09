@@ -26,8 +26,9 @@ export default function WelcomeSection() {
             Tu salud y sonrisa integral en Oralvita
           </h1>
           <p className="mx-auto mb-7 max-w-[40ch] text-base leading-relaxed text-pretty lg:ml-0 lg:text-lg">
-            Clínica dental con tecnología avanzada y atención humana en Toluca.
-            Cuidado sin dolor, hecho para ti.
+            Nuestro equipo de dentistas y nutriólogos te acompaña con un plan de
+            cuidado integral, diseñado especialmente para ti. Porque una sonrisa
+            sana nace de un cuerpo sano.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <a className={buttonClass("primary", "sm:min-w-52")} href="#contacto">

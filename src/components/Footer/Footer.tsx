@@ -16,8 +16,8 @@ export default function Footer() {
             <Logo tone="light" className="h-12" />
           </a>
           <p className="mt-4 max-w-xs leading-relaxed">
-            Clínica dental con tecnología avanzada y atención humana en Toluca.
-            Cuidado sin dolor, hecho para ti.
+            Odontología y nutrición unidas en un solo plan para tu sonrisa y tu
+            bienestar, en Toluca.
           </p>
         </div>
 
