@@ -14,5 +14,5 @@ export const contact = {
   email: { label: "info@oralvita.com", href: "mailto:info@oralvita.com" },
   address:
     "C. Doctor Velasco 181, Doctores, Cuauhtemoc, 06720, Ciudad de México, CDMX",
-  hours: "Lunes a Sábado, 10:00 AM – 7:00 PM",
+  hours: "Lunes a Sábado, 10:00 AM – 2:00 PM y 3:00 AM – 7:00 PM",
 } as const;
