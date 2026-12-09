@@ -12,6 +12,7 @@ export type SectionId = (typeof navLinks)[number]["id"];
 export const contact = {
   phone: { label: "+52 722 533 4603", href: "tel:+527225334603" },
   email: { label: "info@oralvita.com", href: "mailto:info@oralvita.com" },
-  address: "Toluca, Estado de México",
-  hours: "Lunes a Sábado, 9:00 AM – 8:00 PM",
+  address:
+    "C. Doctor Velasco 181, Doctores, Cuauhtemoc, 06720, Ciudad de México, CDMX",
+  hours: "Lunes a Sábado, 10:00 AM – 7:00 PM",
 } as const;
