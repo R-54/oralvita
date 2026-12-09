@@ -1,0 +1,52 @@
+/*
+ * Color tokens: the single place to change the site's colors.
+ *
+ * Each `--color-<name>` generates Tailwind utilities such as `bg-<name>`,
+ * `text-<name>`, `border-<name>`, `from-<name>`, `outline-<name>`, with
+ * opacity modifiers (`bg-<name>/50`). It is also available in plain CSS as
+ * `var(--color-<name>)`.
+ *
+ * Tokens are named by role (what the color is for), not by hue, so a rebrand
+ * only means editing the values below.
+ *
+ * Tailwind's default palette is disabled (`--color-*: initial`), so only
+ * these colors can be used. Add a token here instead of hard-coding a value.
+ *
+ * Brand palette: olive #59602F, gold #C49332, cream #F7F3E8.
+ * Contrast ratios (WCAG) are noted where a pairing carries text.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Brand: olive */
+  --color-primary: #59602f; /* main buttons, icons, accents */
+  --color-primary-hover: #474d25;
+  --color-on-primary: #f7f3e8; /* text on primary (6.2:1) */
+
+  /* Brand: gold */
+  --color-accent: #c49332; /* highlight buttons */
+  --color-accent-hover: #b08229;
+  --color-on-accent: #ffffff; /* text on accent (2.8:1, chosen for the look; #2f3318 would give 4.6:1) */
+  --color-accent-text: #876220; /* gold for small text such as eyebrows (5:1 on cream) */
+
+  /* Text */
+  --color-ink: #2f3318; /* headings, strong text, dark footer background */
+  --color-body: #46483a; /* paragraphs */
+  --color-muted: #6b6858; /* secondary text, placeholders (5:1 on cream) */
+  --color-on-dark: #f7f3e8; /* text and icons on ink backgrounds */
+
+  /* Backgrounds */
+  --color-canvas: #ffffff; /* plain white sections */
+  --color-card: #ffffff; /* cards, inputs, secondary buttons */
+  --color-surface: #f7f3e8; /* brand cream: page header and tinted sections */
+  --color-surface-soft: #fbf9f3; /* lighter cream sections */
+  --color-surface-tint: #eef0e2; /* olive-tinted section background */
+
+  /* Lines and states */
+  --color-line: #e2dbc7; /* borders, dividers */
+  --color-focus: #876220; /* keyboard focus ring */
+
+  /* Image placeholder gradient (shown while photos load or are missing) */
+  --color-placeholder-from: #f3eedf;
+  --color-placeholder-to: #e3dac2;
+}

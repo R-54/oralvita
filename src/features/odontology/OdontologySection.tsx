@@ -1,0 +1,115 @@
+import { buttonClass } from "../../components/Button/buttonStyles";
+import FeatureCard from "../../components/FeatureCard/FeatureCard";
+import {
+  BracesIcon,
+  CheckIcon,
+  ImplantIcon,
+  KidToothIcon,
+  RootCanalIcon,
+} from "../../components/Icons/Icons";
+import Photo from "../../components/Photo/Photo";
+import SectionHeader from "../../components/SectionHeader/SectionHeader";
+import { esteticaDental } from "../../utils/images";
+
+const aestheticTreatments = [
+  "Diseño de sonrisa personalizado",
+  "Blanqueamiento de alta gama",
+  "Carillas estéticas de porcelana",
+];
+
+const specialties = [
+  {
+    icon: <BracesIcon />,
+    title: "Ortodoncia e Invisalign",
+    description: "Alineación estética y discreta.",
+  },
+  {
+    icon: <ImplantIcon />,
+    title: "Implantes Dentales",
+    description: "Recupera la función y estética natural.",
+  },
+  {
+    icon: <RootCanalIcon />,
+    title: "Endodoncia",
+    description: "Tratamiento de conductos sin dolor.",
+  },
+  {
+    icon: <KidToothIcon />,
+    title: "Odontopediatría",
+    description: "Cuidado dental para los más pequeños.",
+  },
+];
+
+export default function OdontologySection() {
+  return (
+    <div id="odontologia">
+      {/* ---------- Estética dental ---------- */}
+      <section
+        id="estetica"
+        className="bg-surface-soft py-12 sm:py-16 lg:py-20"
+        aria-labelledby="aesthetic-title"
+      >
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:grid-cols-[2fr_3fr] sm:gap-10 sm:px-8 lg:gap-16">
+          <Photo
+            {...esteticaDental}
+            sizes="(min-width: 1152px) 420px, (min-width: 640px) 40vw, 100vw"
+            alt="Odontóloga con bata blanca sonriendo en el consultorio dental"
+            className="aspect-4/5 rounded-2xl shadow-lg"
+            imgClassName="object-[center_25%]"
+          />
+
+          <div>
+            <SectionHeader
+              id="aesthetic-title"
+              eyebrow="Estética dental"
+              title="La armonía natural de tu sonrisa"
+              align="left"
+            />
+            <p className="mt-3 text-pretty lg:text-lg">
+              Diseño de sonrisa, carillas de porcelana, blanqueamiento avanzado
+              y resinas estéticas con la mínima intervención.
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {aestheticTreatments.map((treatment) => (
+                <li key={treatment} className="flex items-start gap-2.5 text-sm sm:text-base">
+                  <CheckIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+                  {treatment}
+                </li>
+              ))}
+            </ul>
+            <a className={buttonClass("primary", "mt-7 w-full sm:w-auto")} href="#contacto">
+              Ver tratamientos estéticos
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Odontología general ---------- */}
+      <section
+        id="especialidades"
+        className="bg-linear-to-b from-surface-tint to-surface-soft py-12 sm:py-16 lg:py-20"
+        aria-labelledby="specialties-title"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeader
+            id="specialties-title"
+            eyebrow="Odontología general"
+            title="Cuidado integral y especializado"
+          />
+
+          <ul className="mx-auto mt-8 grid max-w-xl gap-4 sm:max-w-4xl sm:grid-cols-2 lg:mt-12 lg:gap-6">
+            {specialties.map((specialty) => (
+              <FeatureCard key={specialty.title} {...specialty} />
+            ))}
+          </ul>
+
+          <div className="mt-8 text-center lg:mt-12">
+            <a className={buttonClass("accent", "min-w-52")} href="#contacto">
+              Explorar especialidades
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

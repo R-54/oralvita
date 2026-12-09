@@ -1,0 +1,25 @@
+import Footer from "./components/Footer/Footer";
+import NavBar from "./components/NavBar/NavBar";
+import ContactSection from "./features/contact/ContactSection";
+import FirstStepsSection from "./features/firstSteps/FirstStepsSection";
+import NutritionSection from "./features/nutrition/NutritionSection";
+import OdontologySection from "./features/odontology/OdontologySection";
+import WelcomeSection from "./features/welcome/WelcomeSection";
+
+function App() {
+  return (
+    <>
+      <NavBar />
+      <main>
+        <WelcomeSection />
+        <FirstStepsSection />
+        <OdontologySection />
+        <NutritionSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;

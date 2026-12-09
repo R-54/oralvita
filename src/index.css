@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "./styles/colors.css";
+
+@theme {
+  /* Typography: font-sans (default), font-serif */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Shadows (derived from the color tokens, so they follow the palette) */
+  --shadow-photo: 0 20px 50px -20px color-mix(in oklab, var(--color-primary) 40%, transparent);
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased motion-reduce:scroll-auto;
+  }
+
+  /* Keep anchored sections clear of the sticky navbar (h-16) */
+  [id] {
+    @apply scroll-mt-18;
+  }
+
+  body {
+    @apply min-w-[320px] bg-canvas text-body;
+  }
+}
