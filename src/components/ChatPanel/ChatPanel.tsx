@@ -116,7 +116,7 @@ export default function ChatPanel({ open, onClose }: ChatPanelProps) {
       inert={!open}
       // Phones: slides up as a sheet. sm+: fades and grows from the button's corner.
       // `visibility` is transitioned too, so the panel stays visible until it has faded out.
-      className={`fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-card shadow-float transition-[translate,scale,opacity,visibility] duration-300 ease-out motion-reduce:transition-none sm:inset-x-auto sm:right-6 sm:bottom-24 sm:h-[32rem] sm:max-h-[calc(100dvh-8rem)] sm:w-96 sm:origin-bottom-right sm:rounded-2xl ${
+      className={`fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-card shadow-float transition-[translate,scale,opacity,visibility] duration-300 ease-out motion-reduce:transition-none sm:inset-x-auto sm:right-6 sm:bottom-28 sm:h-[32rem] sm:max-h-[calc(100dvh-9rem)] sm:w-96 sm:origin-bottom-right sm:rounded-2xl ${
         open
           ? "visible translate-y-0 opacity-100 sm:scale-100"
           : "invisible translate-y-full opacity-0 sm:translate-y-4 sm:scale-95"
