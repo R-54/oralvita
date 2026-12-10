@@ -3,8 +3,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import { type AppointmentRequest, type ChatEvent, type ChatTurn } from "../src/utils/chatProtocol.ts";
 import { SYSTEM_PROMPT } from "./systemPrompt.ts";
 
-/** Change this one constant to use another Claude model. */
-const MODEL = "claude-opus-5-5";
+/**
+ * Change this one constant to use another Claude model. Claude Haiku 5.5 is the
+ * lowest-cost current model. It has no server-side refusal fallback, so the
+ * request sends no `fallbacks`: a refusal ends as a friendly `error` event.
+ */
+const MODEL = "claude-haiku-5-5";
 
 /** Model calls per request: one answer, plus one follow-up after the WhatsApp tool. */
 const MAX_MODEL_CALLS = 2;
@@ -66,9 +70,6 @@ export async function runChat(turns: ChatTurn[], emit: Emit, signal: AbortSignal
         model: MODEL,
         max_tokens: 4000,
         output_config: { effort: "low" },
-        // On a refusal, the API retries the request on a fallback model
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
         cache_control: { type: "ephemeral" },
         system: SYSTEM_PROMPT,
         tools: [whatsappTool],
