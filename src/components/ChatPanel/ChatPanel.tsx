@@ -218,7 +218,8 @@ export default function ChatPanel({ open, onClose }: ChatPanelProps) {
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Escribe tu mensaje…"
-          className="max-h-32 min-h-12 flex-1 resize-none rounded-[10px] border border-line bg-card px-3 py-3 text-sm text-ink placeholder:text-muted focus-visible:outline-3 focus-visible:outline-focus"
+          // 16px on phones: iOS Safari zooms into any field with a smaller font
+          className="max-h-32 min-h-12 min-w-0 flex-1 resize-none rounded-[10px] border border-line bg-card px-3 py-3 text-base text-ink sm:text-sm placeholder:text-muted focus-visible:outline-3 focus-visible:outline-focus"
         />
         <button
           type="submit"

@@ -72,5 +72,6 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 - ESLint is type-aware (`recommendedTypeChecked` + `stylisticTypeChecked`) plus `react-x`, `react-dom`, `jsx-a11y` and `simple-import-sort`. Fix import order with `npm run lint:fix`.
 - `react-refresh` is on: component files must only export components, or HMR breaks. Put shared constants, types or helpers in `src/utils/` (or a non-component `.ts` file like `buttonStyles.ts`).
 - Accessibility is required: real `<label>`s on form fields (`sr-only` when visually hidden), meaningful Spanish `alt` text, `aria-hidden` on decorative icons, visible `focus-visible` outlines (`outline-focus`).
+- Text inputs and textareas use at least `text-base` (16px) on phones (e.g. `text-base sm:text-sm`): iOS Safari zooms into smaller fields on focus. Don't disable zoom in the viewport meta instead.
 - The one `eslint-disable` (iframe `sandbox` in `ContactSection.tsx`) is intentional: Google Maps needs scripts and same-origin access.
 - `package.json` has an `overrides` entry that lets `eslint-plugin-jsx-a11y` (whose peer range stops at ESLint 9) install against ESLint 10. Remove it once jsx-a11y declares ESLint 10 support.
