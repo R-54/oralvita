@@ -12,6 +12,8 @@ export type SectionId = (typeof navLinks)[number]["id"];
 
 export const contact = {
   phone: { label: "+52 722 533 4603", href: "tel:+527225334603" },
+  /** WhatsApp number in international format, digits only (for wa.me links). */
+  whatsapp: "527225334603",
   email: { label: "info@oralvita.com", href: "mailto:info@oralvita.com" },
   instagram: {
     label: "@oralvita.salud",

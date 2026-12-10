@@ -14,4 +14,8 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  server: {
+    // Chat API (`npm run dev:api`) runs as a separate local process
+    proxy: { '/api': 'http://localhost:8787' },
+  },
 })

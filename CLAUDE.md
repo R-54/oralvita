@@ -8,8 +8,9 @@ Single-page, mobile-first landing site for **Oralvita** (always "Oralvita", neve
 
 ## Commands
 
-- `npm run dev`: Vite dev server with HMR
-- `npm run build`: type-check (`tsc -b`) and build to `dist/`
+- `npm run dev`: Vite dev server with HMR (proxies `/api` to `localhost:8787`)
+- `npm run dev:api`: chat API with `tsx watch`, reading `ANTHROPIC_API_KEY` from `.env.local` (never commit it, never read or print it)
+- `npm run build`: type-check (`tsc -b`, including `tsconfig.server.json`), build the site to `dist/` and the chat API to `build/server/` (`vite build --ssr`)
 - `npm run lint` / `npm run lint:fix`: ESLint (the fix also sorts imports)
 - `npm run preview`: serve the production build
 
@@ -24,7 +25,9 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 | Shared data used by more than one component (nav links, clinic contact details) | `src/utils/constants.ts`                                                                                                    |
 | Content used by a single section (step lists, specialty cards, bullet lists)    | Module-level `const` at the top of that section's file                                                                      |
 | Photo definitions (`src`, `srcSet`, `width`, `height`)                          | `src/utils/images.ts`                                                                                                       |
-| Other non-component helpers                                                     | `src/utils/<name>.ts`                                                                                                       |
+| Other non-component helpers (incl. hooks such as `useChat.ts`)                  | `src/utils/<name>.ts`                                                                                                       |
+| Chat API server code (Node.js, never imported by `src/`)                        | `server/`; import shared files from `src/utils/` with a `.ts` extension                                                     |
+| Types and limits shared by the chat widget and the API                          | `src/utils/chatProtocol.ts` (no DOM or Node APIs)                                                                           |
 | Reusable components                                                             | `src/components/<Name>/<Name>.tsx` (see rule below)                                                                         |
 | Page sections                                                                   | `src/features/<section>/<Name>Section.tsx`                                                                                  |
 | Icons                                                                           | Add to `src/components/Icons/Icons.tsx` using its `Svg` base (24×24, stroke `currentColor`, `aria-hidden`); no icon library |
@@ -39,7 +42,10 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 - Each section has an anchor id: `inicio`, `primeros-pasos`, `odontologia`, `nutricion`, `especialistas`, `contacto`. `navLinks` in `constants.ts` must list the same ids (its `SectionId` type is derived from it). To add a section: create it under `src/features/`, add it to `App.tsx`, and add its id and label to `navLinks`.
 - Sections use `<section id="..." aria-labelledby="...">`, with the heading id passed to `SectionHeader`.
 - NavBar is sticky (`h-16`) and scrolls with `scrollIntoView`; `index.css` gives every `[id]` a `scroll-margin-top` so headings aren't hidden under it. An `IntersectionObserver` highlights the section in view.
-- Shared components: `NavBar`, `Footer`, `Logo` (image, `tone="dark" | "light"`), `Photo` (responsive image with gradient placeholder), `SectionHeader` (eyebrow + serif `<h2>`), `FeatureCard` (icon card, renders an `<li>`), `Icons`, and `Button/buttonStyles.ts` (`buttonClass(variant, extra)` with `primary` / `secondary` / `accent` variants, for button-styled `<a>` and `<button>`). Reuse these before writing new markup or styles.
+- Shared components: `NavBar`, `Footer`, `ChatWidget` / `ChatPanel` (chat assistant), `Logo` (image, `tone="dark" | "light"`), `Photo` (responsive image with gradient placeholder), `SectionHeader` (eyebrow + serif `<h2>`), `FeatureCard` (icon card, renders an `<li>`), `Icons`, and `Button/buttonStyles.ts` (`buttonClass(variant, extra)` with `primary` / `secondary` / `accent` variants, for button-styled `<a>` and `<button>`). Reuse these before writing new markup or styles.
+- **Chat assistant:** `App.tsx` renders `ChatWidget` (floating olive button, `z-40`) after `Footer`. `ChatPanel` stays mounted while closed, so it can animate and keep the conversation; when closed it is `inert`. State lives in `src/utils/useChat.ts`, in memory only: a page reload starts a fresh chat (by design; don't persist it). The widget POSTs `{ turns }` to `/api/chat`, and the server answers with newline-delimited JSON `ChatEvent`s (`text`, `whatsapp`, `error`, `done`).
+- **Chat API (`server/`):** `index.ts` is a Hono server on `@hono/node-server`, listening on `HOST`/`PORT`. It validates the body against the limits in `chatProtocol.ts` and applies a per-IP in-memory rate limit. `claude.ts` streams Claude (`claude-opus-5-5`, `effort: "low"`, server-side refusal fallback) and defines the `prepare_whatsapp_request` tool. When Claude calls it, the server emits a `whatsapp` event, and the client builds the `wa.me` link from `contact.whatsapp` (`src/utils/whatsapp.ts`). `systemPrompt.ts` holds the assistant's Spanish instructions and clinic facts. Its service and specialist lists are copied from the section files: update them when a section's content changes.
+- **Hosting:** AWS Amplify Gen 3 (`amplify.jsonc`). `deploy.build` runs `@aws-amplifygen3/adapter-nodejs` (`--route /api --static-dir dist`), which runs `npm run build` and writes `.amplify/`. In the cloud, `ANTHROPIC_API_KEY` is an Amplify secret (`aws amplifygen3 var set ... --secret`). Deploying to `production` needs the user's explicit go-ahead.
 - The contact form uses a React 19 form `action` and isn't connected to anything yet (see the `TODO` in `ContactSection.tsx`). The phone and email in `constants.ts` are placeholders to be confirmed by the client.
 
 ## Styling

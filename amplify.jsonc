@@ -6,8 +6,10 @@
   },
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build",
-    "output_directory": "dist"
+    // The Node.js adapter runs `npm run build` (site + chat API), then packages
+    // the API for requests under /api and serves everything else from dist.
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint build/server/index.js --route /api --static-dir dist",
+    "output_directory": ".amplify"
   }
   // Backend config (disabled for this --type; enable with `aws amplifygen3 local init --type fullstack`):
   // "backend": {}
