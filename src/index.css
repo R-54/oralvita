@@ -8,6 +8,7 @@
 
   /* Shadows (derived from the color tokens, so they follow the palette) */
   --shadow-photo: 0 20px 50px -20px color-mix(in oklab, var(--color-primary) 40%, transparent);
+  --shadow-float: 0 12px 32px -8px color-mix(in oklab, var(--color-ink) 35%, transparent);
 }
 
 @layer base {

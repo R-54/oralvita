@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Chat API build output and Amplify adapter output
+build
+/.amplify/

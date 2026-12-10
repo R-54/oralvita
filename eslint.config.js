@@ -10,7 +10,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'build', '.amplify']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -54,6 +54,16 @@ export default defineConfig([
       // Imports (auto-fixable with `npm run lint:fix`)
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
+    },
+  },
+  {
+    // Chat API server (Node.js): no browser globals, logging allowed
+    files: ['server/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      'no-console': 'off',
     },
   },
 ])
