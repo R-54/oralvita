@@ -49,7 +49,7 @@ public/                 Favicons, app icons and web manifest (served as-is)
 src/
   assets/
     brand/              Logo files (original + generated navbar/footer versions)
-    images/             Section photos as responsive WebP (originals in originals/)
+    images/             Photos as responsive WebP (originals not kept in the repo)
   components/<Name>/    Shared UI, one folder per component (NavBar, Footer, Logo, Photo, ...)
   features/<section>/   One folder per page section (welcome, firstSteps, odontology, nutrition, contact)
   styles/colors.css     All site colors

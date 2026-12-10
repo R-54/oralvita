@@ -1,6 +1,7 @@
 import Footer from "./components/Footer/Footer";
 import NavBar from "./components/NavBar/NavBar";
 import ContactSection from "./features/contact/ContactSection";
+import DoctorsSection from "./features/doctors/DoctorsSection";
 import FirstStepsSection from "./features/firstSteps/FirstStepsSection";
 import NutritionSection from "./features/nutrition/NutritionSection";
 import OdontologySection from "./features/odontology/OdontologySection";
@@ -15,6 +16,7 @@ function App() {
         <FirstStepsSection />
         <OdontologySection />
         <NutritionSection />
+        <DoctorsSection />
         <ContactSection />
       </main>
       <Footer />

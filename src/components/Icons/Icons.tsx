@@ -51,6 +51,33 @@ export function KidToothIcon(props: IconProps) {
   );
 }
 
+export function GumIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d={TOOTH_PATH} />
+      <path d="M2.5 12.5c1.6-1.4 3.2-1.4 4.8 0s3.2 1.4 4.7 0 3.2-1.4 4.7 0 3.2 1.4 4.8 0" />
+    </Svg>
+  );
+}
+
+export function ScalpelIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M13.5 10.5 20 4c1 2 .6 4.6-1.2 6.4L16.5 13" />
+      <path d="m13.5 10.5 3 2.5-11 8a1.5 1.5 0 0 1-2-2Z" />
+    </Svg>
+  );
+}
+
+export function CrownIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M5.5 10 4.5 3.5l4 2.5L12 3l3.5 3 4-2.5-1 6.5Z" />
+      <path d="M7 10l1.5 10.5h2.2L12 15l1.3 5.5h2.2L17 10" />
+    </Svg>
+  );
+}
+
 export function ClipboardIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -151,6 +178,16 @@ export function MailIcon(props: IconProps) {
   );
 }
 
+export function InstagramIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </Svg>
+  );
+}
+
 export function MapPinIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -172,6 +209,22 @@ export function CloseIcon(props: IconProps) {
   return (
     <Svg {...props}>
       <path d="M6 6l12 12M18 6 6 18" />
+    </Svg>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="m14.5 6-6 6 6 6" />
+    </Svg>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="m9.5 6 6 6-6 6" />
     </Svg>
   );
 }

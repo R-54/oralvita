@@ -6,13 +6,15 @@ export default function WelcomeSection() {
   return (
     <section id="inicio" className="bg-surface" aria-labelledby="welcome-title">
       <div className="flex flex-col lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-12 lg:px-8 lg:py-16 xl:gap-18 xl:py-20">
+        {/* 16:9 photo: whole on tablets, cropped to 4:3 on phones and 5:4 on desktop, where
+            it renders wider than its box (hence 133vw / 810px). 45% keeps all three in frame. */}
         <Photo
           {...welcomeHero}
-          sizes="(min-width: 1024px) 570px, 100vw"
-          alt="Odontóloga sonriendo junto a una paciente sentada en el sillón dental"
+          sizes="(min-width: 1024px) 810px, (min-width: 640px) 100vw, 133vw"
+          alt="Equipo de odontólogos de Oralvita sonriendo en el consultorio dental"
           priority
           className="aspect-4/3 sm:aspect-video lg:order-2 lg:aspect-5/4 lg:rounded-2xl lg:shadow-photo"
-          imgClassName="object-[center_30%]"
+          imgClassName="object-[45%_center]"
         />
 
         <div className="px-5 pt-7 pb-9 text-center sm:px-8 sm:pt-10 sm:pb-12 lg:order-1 lg:p-0 lg:text-left">

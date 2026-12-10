@@ -38,12 +38,14 @@ export default function NutritionSection() {
         aria-labelledby="nutrition-title"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:grid-cols-[2fr_3fr] sm:gap-10 sm:px-8 lg:gap-16">
+          {/* Whole landscape photo on phones; from 640px a 4:5 crop of the image, which is
+              rendered about 1.67x the column width (hence the 67vw / 700px sizes) */}
           <Photo
             {...nutricion}
-            sizes="(min-width: 1152px) 420px, (min-width: 640px) 40vw, 100vw"
-            alt="Nutrióloga sonriendo en su escritorio junto a un tazón de frutas y verduras"
-            className="aspect-4/5 rounded-2xl shadow-lg"
-            imgClassName="object-[center_30%]"
+            sizes="(min-width: 1152px) 700px, (min-width: 640px) 67vw, 100vw"
+            alt="Nutriólogo de Oralvita conversando con una paciente en su consultorio"
+            className="aspect-4/3 rounded-2xl shadow-lg sm:aspect-4/5"
+            imgClassName="sm:object-[60%_center]"
           />
 
           <div>
