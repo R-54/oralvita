@@ -56,7 +56,7 @@ export default function NutritionSection() {
               align="left"
             />
             <p className="mt-3 text-pretty lg:text-lg">
-              Comer bien no tiene por qué ser complicado. Nuestra nutrióloga te
+              Comer bien no tiene por qué ser complicado. Nuestro nutriólogo te
               escucha, conoce tu estilo de vida y diseña contigo un plan
               realista para que te sientas mejor cada día, con resultados que
               duran.
