@@ -25,10 +25,15 @@ const PLACEHOLDER_REPLY =
   "Gracias por tu mensaje. El asistente estará disponible muy pronto; mientras tanto, puedes escribirnos desde la sección de contacto.";
 
 interface ChatPanelProps {
+  open: boolean;
   onClose: () => void;
 }
 
-export default function ChatPanel({ onClose }: ChatPanelProps) {
+/**
+ * Stays mounted while closed so it can animate out and keep the conversation.
+ * When closed it is `inert` (no focus, no clicks, hidden from screen readers).
+ */
+export default function ChatPanel({ open, onClose }: ChatPanelProps) {
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -36,8 +41,8 @@ export default function ChatPanel({ onClose }: ChatPanelProps) {
 
   // Focus the composer when the panel opens
   useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+    if (open) inputRef.current?.focus();
+  }, [open]);
 
   // Keep the newest message in view
   useEffect(() => {
@@ -78,7 +83,14 @@ export default function ChatPanel({ onClose }: ChatPanelProps) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="chat-panel-title"
-      className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-card shadow-float sm:inset-x-auto sm:right-6 sm:bottom-24 sm:h-[32rem] sm:max-h-[calc(100dvh-8rem)] sm:w-96 sm:rounded-2xl"
+      inert={!open}
+      // Phones: slides up as a sheet. sm+: fades and grows from the button's corner.
+      // `visibility` is transitioned too, so the panel stays visible until it has faded out.
+      className={`fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-card shadow-float transition-[translate,scale,opacity,visibility] duration-300 ease-out motion-reduce:transition-none sm:inset-x-auto sm:right-6 sm:bottom-24 sm:h-[32rem] sm:max-h-[calc(100dvh-8rem)] sm:w-96 sm:origin-bottom-right sm:rounded-2xl ${
+        open
+          ? "visible translate-y-0 opacity-100 sm:scale-100"
+          : "invisible translate-y-full opacity-0 sm:translate-y-4 sm:scale-95"
+      }`}
     >
       <header className="flex items-start justify-between gap-3 border-b border-line bg-surface px-5 py-4">
         <div>

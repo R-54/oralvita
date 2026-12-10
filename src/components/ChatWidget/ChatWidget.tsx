@@ -27,7 +27,7 @@ export default function ChatWidget() {
 
   return (
     <>
-      {open && <ChatPanel onClose={() => setOpen(false)} />}
+      <ChatPanel open={open} onClose={() => setOpen(false)} />
 
       {/* On phones the open panel is a full-width sheet with its own close button, so the toggle hides */}
       <button
