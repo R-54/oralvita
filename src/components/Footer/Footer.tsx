@@ -1,5 +1,5 @@
 import { contact, navLinks } from "../../utils/constants";
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "../Icons/Icons";
+import { ClockIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon } from "../Icons/Icons";
 import Logo from "../Logo/Logo";
 
 const headingClass = "mb-4 text-xs font-semibold tracking-[0.12em] text-on-dark uppercase";
@@ -47,6 +47,17 @@ export default function Footer() {
               <MailIcon />
               <a href={contact.email.href} className={linkClass}>
                 {contact.email.label}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <InstagramIcon />
+              <a
+                href={contact.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                {contact.instagram.label}
               </a>
             </li>
             <li className="flex items-center gap-3">

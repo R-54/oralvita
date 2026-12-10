@@ -1,16 +1,23 @@
 import { type ReactNode, useState } from "react";
 
 import { buttonClass } from "../../components/Button/buttonStyles";
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from "../../components/Icons/Icons";
+import {
+  ClockIcon,
+  InstagramIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from "../../components/Icons/Icons";
 import SectionHeader from "../../components/SectionHeader/SectionHeader";
 import { contact } from "../../utils/constants";
 
 const MAP_URL =
-  "https://www.google.com/maps?q=Toluca,+Estado+de+M%C3%A9xico&output=embed";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.826937418199!2d-99.1533642!3d19.4198821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff259b2c2783%3A0x7d0a93c08b03c9b8!2sC.%20Doctor%20Velasco%20181%2C%20Roma%20Nte.%2C%20Cuauht%C3%A9moc%2C%2006720%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1796930106200!5m2!1ses!2smx";
 
 const contactInfo: { icon: ReactNode; label: string; href?: string }[] = [
   { icon: <PhoneIcon />, ...contact.phone },
   { icon: <MailIcon />, ...contact.email },
+  { icon: <InstagramIcon />, ...contact.instagram },
   { icon: <MapPinIcon />, label: contact.address },
   { icon: <ClockIcon />, label: contact.hours },
 ];
@@ -71,10 +78,16 @@ export default function ContactSection() {
                 className={`${fieldClass} resize-y`}
               />
             </label>
-            <button type="submit" className={buttonClass("primary", "sm:col-span-2")}>
+            <button
+              type="submit"
+              className={buttonClass("primary", "sm:col-span-2")}
+            >
               Enviar Mensaje
             </button>
-            <p role="status" className="text-sm font-medium text-primary sm:col-span-2">
+            <p
+              role="status"
+              className="text-sm font-medium text-primary sm:col-span-2"
+            >
               {sentTo !== null &&
                 `¡Gracias${sentTo ? `, ${sentTo}` : ""}! Te contactaremos muy pronto.`}
             </p>
@@ -83,10 +96,20 @@ export default function ContactSection() {
           <div className="grid items-center gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <ul className="space-y-4">
               {contactInfo.map(({ icon, label, href }) => (
-                <li key={label} className="flex items-center gap-3 text-sm sm:text-base">
+                <li
+                  key={label}
+                  className="flex items-center gap-3 text-sm sm:text-base"
+                >
                   <span className="text-primary [&>svg]:size-5">{icon}</span>
                   {href ? (
-                    <a href={href} className="underline-offset-4 hover:underline">
+                    <a
+                      href={href}
+                      className="underline-offset-4 hover:underline"
+                      {...(href.startsWith("http") && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                    >
                       {label}
                     </a>
                   ) : (
@@ -97,7 +120,7 @@ export default function ContactSection() {
             </ul>
 
             <iframe
-              title="Ubicación de Oralvita en Toluca, Estado de México"
+              title="Ubicación de Oralvita"
               src={MAP_URL}
               className="aspect-4/3 w-full rounded-xl border border-line shadow-sm"
               loading="lazy"

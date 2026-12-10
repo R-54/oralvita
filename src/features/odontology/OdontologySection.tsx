@@ -3,40 +3,60 @@ import FeatureCard from "../../components/FeatureCard/FeatureCard";
 import {
   BracesIcon,
   CheckIcon,
+  CrownIcon,
+  GumIcon,
   ImplantIcon,
   KidToothIcon,
   RootCanalIcon,
+  ScalpelIcon,
 } from "../../components/Icons/Icons";
 import Photo from "../../components/Photo/Photo";
 import SectionHeader from "../../components/SectionHeader/SectionHeader";
 import { esteticaDental } from "../../utils/images";
 
 const aestheticTreatments = [
-  "Diseño de sonrisa personalizado",
-  "Blanqueamiento de alta gama",
-  "Carillas estéticas de porcelana",
+  "Estética dental",
+  "Diseño de sonrisa",
+  "Blanqueamiento dental",
+  "Carillas dentales",
+  "Restauraciones estéticas",
 ];
 
 const specialties = [
   {
     icon: <BracesIcon />,
-    title: "Ortodoncia e Invisalign",
-    description: "Alineación estética y discreta.",
-  },
-  {
-    icon: <ImplantIcon />,
-    title: "Implantes Dentales",
-    description: "Recupera la función y estética natural.",
+    title: "Ortodoncia",
+    description: "Alinea tus dientes y corrige tu mordida.",
   },
   {
     icon: <RootCanalIcon />,
     title: "Endodoncia",
-    description: "Tratamiento de conductos sin dolor.",
+    description: "Tratamiento de conductos para salvar tu diente.",
+  },
+  {
+    icon: <GumIcon />,
+    title: "Periodoncia",
+    description: "Encías sanas que sostienen tu sonrisa.",
   },
   {
     icon: <KidToothIcon />,
     title: "Odontopediatría",
     description: "Cuidado dental para los más pequeños.",
+  },
+  {
+    icon: <ScalpelIcon />,
+    title: "Cirugía oral",
+    description: "Extracciones y muelas del juicio con seguridad.",
+  },
+  {
+    icon: <CrownIcon />,
+    title: "Rehabilitación oral",
+    description: "Coronas, puentes y prótesis para volver a sonreír.",
+  },
+  {
+    icon: <ImplantIcon />,
+    title: "Implantología",
+    description: "Reemplaza dientes perdidos de forma fija y natural.",
   },
 ];
 
@@ -71,13 +91,19 @@ export default function OdontologySection() {
             </p>
             <ul className="mt-5 space-y-2.5">
               {aestheticTreatments.map((treatment) => (
-                <li key={treatment} className="flex items-start gap-2.5 text-sm sm:text-base">
+                <li
+                  key={treatment}
+                  className="flex items-start gap-2.5 text-sm sm:text-base"
+                >
                   <CheckIcon className="mt-0.5 size-5 shrink-0 text-primary" />
                   {treatment}
                 </li>
               ))}
             </ul>
-            <a className={buttonClass("primary", "mt-7 w-full sm:w-auto")} href="#contacto">
+            <a
+              className={buttonClass("primary", "mt-7 w-full sm:w-auto")}
+              href="#contacto"
+            >
               Ver tratamientos estéticos
             </a>
           </div>
