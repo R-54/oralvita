@@ -4,6 +4,7 @@ export const navLinks = [
   { id: "primeros-pasos", label: "Primeros pasos" },
   { id: "odontologia", label: "Odontología" },
   { id: "nutricion", label: "Nutrición" },
+  { id: "especialistas", label: "Especialistas" },
   { id: "contacto", label: "Contacto" },
 ] as const;
 

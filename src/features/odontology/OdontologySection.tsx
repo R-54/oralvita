@@ -70,12 +70,14 @@ export default function OdontologySection() {
         aria-labelledby="aesthetic-title"
       >
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:grid-cols-[2fr_3fr] sm:gap-10 sm:px-8 lg:gap-16">
+          {/* Whole landscape photo on phones; from 640px a 4:5 crop of the image, which is
+              rendered about 1.9x the column width (hence the 75vw / 770px sizes) */}
           <Photo
             {...esteticaDental}
-            sizes="(min-width: 1152px) 420px, (min-width: 640px) 40vw, 100vw"
-            alt="Odontóloga con bata blanca sonriendo en el consultorio dental"
-            className="aspect-4/5 rounded-2xl shadow-lg"
-            imgClassName="object-[center_25%]"
+            sizes="(min-width: 1152px) 770px, (min-width: 640px) 75vw, 100vw"
+            alt="Equipo de odontólogos de Oralvita sonriendo en el consultorio"
+            className="aspect-3/2 rounded-2xl shadow-lg sm:aspect-4/5"
+            imgClassName="sm:object-[40%_center]"
           />
 
           <div>

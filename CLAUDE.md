@@ -35,8 +35,8 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 
 ## Architecture
 
-- `index.html` → `src/main.tsx` → `src/App.tsx`, which renders `NavBar`, `<main>` with the sections in order (Welcome, FirstSteps, Odontology, Nutrition, Contact), then `Footer`. There is no router; it is one scrolling page.
-- Each section has an anchor id: `inicio`, `primeros-pasos`, `odontologia`, `nutricion`, `contacto`. `navLinks` in `constants.ts` must list the same ids (its `SectionId` type is derived from it). To add a section: create it under `src/features/`, add it to `App.tsx`, and add its id and label to `navLinks`.
+- `index.html` → `src/main.tsx` → `src/App.tsx`, which renders `NavBar`, `<main>` with the sections in order (Welcome, FirstSteps, Odontology, Nutrition, Doctors, Contact), then `Footer`. There is no router; it is one scrolling page.
+- Each section has an anchor id: `inicio`, `primeros-pasos`, `odontologia`, `nutricion`, `especialistas`, `contacto`. `navLinks` in `constants.ts` must list the same ids (its `SectionId` type is derived from it). To add a section: create it under `src/features/`, add it to `App.tsx`, and add its id and label to `navLinks`.
 - Sections use `<section id="..." aria-labelledby="...">`, with the heading id passed to `SectionHeader`.
 - NavBar is sticky (`h-16`) and scrolls with `scrollIntoView`; `index.css` gives every `[id]` a `scroll-margin-top` so headings aren't hidden under it. An `IntersectionObserver` highlights the section in view.
 - Shared components: `NavBar`, `Footer`, `Logo` (image, `tone="dark" | "light"`), `Photo` (responsive image with gradient placeholder), `SectionHeader` (eyebrow + serif `<h2>`), `FeatureCard` (icon card, renders an `<li>`), `Icons`, and `Button/buttonStyles.ts` (`buttonClass(variant, extra)` with `primary` / `secondary` / `accent` variants, for button-styled `<a>` and `<button>`). Reuse these before writing new markup or styles.
@@ -54,9 +54,9 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 
 ## Images and brand assets
 
-- Photos are WebP files in several widths in `src/assets/images/` (`<name>-<width>.webp`). Originals are in `originals/` and aren't bundled. Render them as `<Photo {...welcomeHero} sizes="..." alt="..." />`. Always pass a `sizes` that matches the layout, and use `priority` only for the above-the-fold hero.
+- Photos are WebP files in several widths in `src/assets/images/` (`<name>-<width>.webp`). Only these derived files are kept: never copy original or source photos into the repo (no `originals/` folder); the source files stay with the user, outside the project. Render them as `<Photo {...welcomeHero} sizes="..." alt="..." />`. Always pass a `sizes` that matches the layout, and use `priority` only for the above-the-fold hero.
 - Logo: the original is `src/assets/brand/oralvita-logo-original.jpg` (not imported). `Logo` imports the horizontal versions `oralvita-logo-horizontal[-light][@2x].webp` with a 1x/2x `srcSet`; `-light` is the cream version for the dark footer. `public/` holds `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `site.webmanifest`, all linked from `index.html`.
-- The scripts that generated these derived images aren't in the repo. If a source image changes, the derived files have to be regenerated (resize to the same names and widths).
+- The scripts that generated these derived images aren't in the repo. If a photo changes, regenerate the derived files from the new source the user provides (same names and widths), reading it from where it is rather than copying it into the repo. The logo original above is the one exception.
 
 ## Code conventions and toolchain
 
