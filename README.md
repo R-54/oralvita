@@ -1,6 +1,6 @@
 # Oralvita: Clínica dental y nutrición
 
-Website for **Oralvita**, a clinic in Toluca, Estado de México, where dentists and nutritionists work together on a single care plan. The idea behind the clinic is that oral health and nutrition affect each other: patients get dental treatment and nutritional guidance from the same team, coordinated as one plan.
+Website for **Oralvita**, a clinic in Mexico city, where dentists and nutritionists work together on a single care plan. The idea behind the clinic is that oral health and nutrition affect each other: patients get dental treatment and nutritional guidance from the same team, coordinated as one plan.
 
 It is a single-page, mobile-first landing site in Spanish. Its job is to present the clinic's services and get visitors to book an appointment.
 
@@ -72,7 +72,7 @@ src/
 
 - The **contact form isn't connected yet**: it shows a thank-you message but doesn't send anything. It needs a backend or a form/email service (see the `TODO` in `src/features/contact/ContactSection.tsx`).
 - **Confirm the contact details** in `src/utils/constants.ts`. The phone number and `info@oralvita.com` are placeholders taken from the design mockups.
-- The map shows Toluca in general. Point `MAP_URL` in `ContactSection.tsx` at the clinic's exact address.
+- The map shows the `MAP_URL` in general. Point `MAP_URL` in `ContactSection.tsx` at the clinic's exact address.
 
 ## Deployment
 

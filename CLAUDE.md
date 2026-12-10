@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Single-page, mobile-first landing site for **Oralvita** (always "Oralvita", never "Vitadent" or "OralVita"), a clinic in Toluca where dentists and nutritionists build one combined care plan. All UI copy, alt text and anchor ids are in **Spanish**; code, comments and docs are in English. Built with React 19, TypeScript, Vite 8 and Tailwind CSS 4. See `README.md` for the product overview.
+Single-page, mobile-first landing site for **Oralvita** (always "Oralvita", never "Vitadent" or "OralVita"), a clinic in Mexico City where dentists and nutritionists build one combined care plan. All UI copy, alt text and anchor ids are in **Spanish**; code, comments and docs are in English. Built with React 19, TypeScript, Vite 8 and Tailwind CSS 4. See `README.md` for the product overview.
 
 ## Commands
 
@@ -17,19 +17,19 @@ There is no test runner. Before calling a change done, run `npm run lint` and `n
 
 ## Where things go
 
-| What | Where |
-| --- | --- |
-| Colors | `src/styles/colors.css` only (see Styling) |
-| Fonts, non-color theme tokens (e.g. `shadow-photo`), base styles | `@theme` / `@layer base` in `src/index.css` |
-| Shared data used by more than one component (nav links, clinic contact details) | `src/utils/constants.ts` |
-| Content used by a single section (step lists, specialty cards, bullet lists) | Module-level `const` at the top of that section's file |
-| Photo definitions (`src`, `srcSet`, `width`, `height`) | `src/utils/images.ts` |
-| Other non-component helpers | `src/utils/<name>.ts` |
-| Reusable components | `src/components/<Name>/<Name>.tsx` (see rule below) |
-| Page sections | `src/features/<section>/<Name>Section.tsx` |
-| Icons | Add to `src/components/Icons/Icons.tsx` using its `Svg` base (24×24, stroke `currentColor`, `aria-hidden`); no icon library |
-| Bundled images (photos, logo) | `src/assets/` and imported, so the bundler hashes them |
-| Files that need fixed URLs (favicons, manifest) | `public/` |
+| What                                                                            | Where                                                                                                                       |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Colors                                                                          | `src/styles/colors.css` only (see Styling)                                                                                  |
+| Fonts, non-color theme tokens (e.g. `shadow-photo`), base styles                | `@theme` / `@layer base` in `src/index.css`                                                                                 |
+| Shared data used by more than one component (nav links, clinic contact details) | `src/utils/constants.ts`                                                                                                    |
+| Content used by a single section (step lists, specialty cards, bullet lists)    | Module-level `const` at the top of that section's file                                                                      |
+| Photo definitions (`src`, `srcSet`, `width`, `height`)                          | `src/utils/images.ts`                                                                                                       |
+| Other non-component helpers                                                     | `src/utils/<name>.ts`                                                                                                       |
+| Reusable components                                                             | `src/components/<Name>/<Name>.tsx` (see rule below)                                                                         |
+| Page sections                                                                   | `src/features/<section>/<Name>Section.tsx`                                                                                  |
+| Icons                                                                           | Add to `src/components/Icons/Icons.tsx` using its `Svg` base (24×24, stroke `currentColor`, `aria-hidden`); no icon library |
+| Bundled images (photos, logo)                                                   | `src/assets/` and imported, so the bundler hashes them                                                                      |
+| Files that need fixed URLs (favicons, manifest)                                 | `public/`                                                                                                                   |
 
 **Component rule:** every new component goes in `src/components/` inside a parent folder named exactly like the component, e.g. `src/components/Photo/Photo.tsx`. Never put component files directly in `src/components/`. Component folders are PascalCase; feature folders are lowerCamelCase.
 
