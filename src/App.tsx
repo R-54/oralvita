@@ -1,3 +1,4 @@
+import ChatWidget from "./components/ChatWidget/ChatWidget";
 import Footer from "./components/Footer/Footer";
 import NavBar from "./components/NavBar/NavBar";
 import ContactSection from "./features/contact/ContactSection";
@@ -20,6 +21,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }
